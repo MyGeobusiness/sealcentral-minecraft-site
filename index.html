@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SealCentral Minecraft</title>
+
+  <style>
+    body {
+      background: #0f172a;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+    }
+    .card {
+      background: #020617;
+      padding: 24px;
+      border-radius: 14px;
+      display: inline-block;
+      min-width: 320px;
+    }
+    button {
+      background: #22c55e;
+      border: none;
+      color: black;
+      padding: 12px 18px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 8px;
+    }
+    button.secondary {
+      background: #38bdf8;
+    }
+    button.copy {
+      background: #eab308;
+    }
+  </style>
+</head>
+<body>
+
+<h1>SealCentral Minecraft</h1>
+
+<div class="card">
+  <p id="status">Loading server status…</p>
+  <p id="players"></p>
+  <p id="motd"></p>
+
+  <button onclick="joinBedrock()">Join (Bedrock)</button>
+  <button class="copy" onclick="copyIP()">Copy IP</button>
+</div>
+
+<p style="margin-top:20px;">
+  Java Edition IP: <strong>mc.sealcentral.co</strong>
+</p>
+
+<script>
+const SERVER = "mc.sealcentral.co";
+
+fetch(`https://api.mcsrvstat.us/2/${SERVER}`)
+  .then(res => res.json())
+  .then(data => {
+    if (!data.online) {
+      document.getElementById("status").textContent = "Server Offline";
+      return;
+    }
+
+    document.getElementById("status").textContent = "Server Online";
+    document.getElementById("players").textContent =
+      `Players: ${data.players.online} / ${data.players.max}`;
+    document.getElementById("motd").textContent =
+      data.motd.clean.join(" ");
+  });
+
+function joinBedrock() {
+  window.location.href =
+    "minecraft://?addExternalServer=SealCentral|mc.sealcentral.co:25565";
+}
+
+function copyIP() {
+  navigator.clipboard.writeText("mc.sealcentral.co");
+  alert("Server IP copied!");
+}
+</script>
+
+</body>
+</html>
